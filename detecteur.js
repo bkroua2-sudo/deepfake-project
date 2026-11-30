@@ -195,3 +195,84 @@ if (imageLabInput) {
     preview.src = imageURL;
   });
 }
+
+// ===== LABORATOIRE MULTIMÉDIA : ANALYSE AUDIO =====
+
+const audioLabInput = document.getElementById("audioLabInput");
+
+if (audioLabInput) {
+  audioLabInput.addEventListener("change", async function () {
+    const file = this.files[0];
+    if (!file) return;
+
+    const result = document.getElementById("audioLabResult");
+    const preview = document.getElementById("audioLabPreview");
+
+    result.hidden = false;
+
+    document.getElementById("audioLabName").textContent =
+      "Nom : " + file.name;
+
+    document.getElementById("audioLabFormat").textContent =
+      "Format : " + (file.type || "Inconnu");
+
+    document.getElementById("audioLabSize").textContent =
+      "Taille : " + (file.size / 1024).toFixed(2) + " Ko";
+
+    const audioURL = URL.createObjectURL(file);
+    preview.src = audioURL;
+
+    document.getElementById("audioLabDuration").textContent =
+      "Durée : Calcul en cours...";
+
+    document.getElementById("audioLabFrequency").textContent =
+      "Fréquence d'échantillonnage : Calcul en cours...";
+
+    document.getElementById("audioLabChannels").textContent =
+      "Nombre de canaux : Calcul en cours...";
+
+    let audioContext;
+
+    try {
+      const audioData = await file.arrayBuffer();
+
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+      const decodedAudio = await audioContext.decodeAudioData(audioData);
+
+      const duration = decodedAudio.duration;
+      const minutes = Math.floor(duration / 60);
+      const seconds = Math.floor(duration % 60);
+
+      document.getElementById("audioLabDuration").textContent =
+        "Durée : " + minutes + " min " + seconds + " sec";
+
+      document.getElementById("audioLabFrequency").textContent =
+        "Fréquence d'échantillonnage : " +
+        decodedAudio.sampleRate + " Hz";
+
+      document.getElementById("audioLabChannels").textContent =
+        "Nombre de canaux : " + decodedAudio.numberOfChannels +
+        (decodedAudio.numberOfChannels === 1 ? " (Mono)" :
+         decodedAudio.numberOfChannels === 2 ? " (Stéréo)" : "");
+
+    } catch (error) {
+      console.error(error);
+
+      document.getElementById("audioLabDuration").textContent =
+        "Impossible de lire la durée.";
+
+      document.getElementById("audioLabFrequency").textContent =
+        "Informations techniques indisponibles.";
+
+      document.getElementById("audioLabChannels").textContent =
+        "Informations techniques indisponibles.";
+
+    } finally {
+      if (audioContext) {
+        await audioContext.close();
+      }
+    }
+  });
+}
+
