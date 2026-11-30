@@ -82,6 +82,43 @@ footer{text-align:center;color:#8fa2c2;padding:24px;font-size:12px}
       </p>
     </div>
   </div>
+ 
+<div class="card">
+  <span class="eyebrow">Laboratoire multimédia</span>
+  <h2>Analyse des caractéristiques d'un audio</h2>
+
+  <p>
+    Importez un fichier audio MP3 ou WAV pour découvrir
+    ses caractéristiques numériques.
+  </p>
+
+  <input type="file" id="audioLabInput" accept="audio/*">
+
+  <div id="audioLabResult" hidden>
+    <h3>Écouter votre audio</h3>
+    <audio id="audioLabPreview" controls style="width:100%; margin-top:15px;"></audio>
+
+    <h3>Informations du fichier audio</h3>
+    <p id="audioLabName"></p>
+    <p id="audioLabFormat"></p>
+    <p id="audioLabSize"></p>
+    <p id="audioLabDuration"></p>
+    <p id="audioLabFrequency"></p>
+    <p id="audioLabChannels"></p>
+
+    <h3>Le lien avec le cours</h3>
+    <p>
+      Un fichier audio numérique est constitué d'échantillons.
+      La fréquence d'échantillonnage indique le nombre
+      d'échantillons enregistrés par seconde.
+    </p>
+    <p>
+      Un audio mono possède un seul canal, tandis qu'un audio
+      stéréo possède généralement deux canaux.
+    </p>
+  </div>
+</div>
+
 </section>
 
 <section id="quiz" class="page">
