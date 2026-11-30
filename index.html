@@ -30,7 +30,36 @@ input[type=file]{max-width:100%;color:var(--muted);margin:10px 0}
 ul{color:var(--muted);padding-left:20px}li{margin:8px 0}
 footer{text-align:center;color:#8fa2c2;padding:24px;font-size:12px}
 @media(max-width:650px){header{padding:20px}main{padding:20px 14px}.card{padding:17px}}
+/* BOUTON DE CHARGEMENT DE L'INSPECTEUR */
+#inspecteur input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  border: 2px dashed #B48CFF;
+  border-radius: 14px;
+  background: rgba(180,140,255,.10);
+  color: white;
+  cursor: pointer;
+  transition: .3s ease;
+}
 
+#inspecteur input[type="file"]:hover {
+  border-color: #D8C5FF;
+  background: rgba(180,140,255,.18);
+  transform: translateY(-2px);
+}
+
+#inspecteur input[type="file"]::file-selector-button {
+  background: linear-gradient(135deg,#7950D9,#B48CFF);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 18px;
+  margin-right: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
 /* BOUTONS DU LABORATOIRE MULTIMÉDIA */
 #laboratoire input[type="file"]{
   display:block;
