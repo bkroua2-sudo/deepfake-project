@@ -5,30 +5,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Deepfake pour de bon | Atelier interactif</title>
 <style>
-:root{--bg:#142B50;--panel:#203D68;--cyan:#35d7e8;--purple:#B48CFF;--white:#f5f7ff;--muted:#b8c5dc;--green:#48d69a;--red:#ff7185}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#172e57 0,#081226 48%);color:var(--white);font-family:Arial,sans-serif;line-height:1.55}
-header{padding:28px 7%;border-bottom:1px solid #294064;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{font-weight:800;letter-spacing:1px;color:var(--cyan)}.tag{font-size:12px;color:var(--muted);border:1px solid #3a5278;padding:6px 10px;border-radius:20px}
+
+:root{
+  --bg:#211238;
+  --panel:#30204D;
+  --cyan:#C4A5FF;
+  --purple:#9B6DFF;
+  --white:#F8F5FF;
+  --muted:#C9BCDF;
+  --green:#48D69A;
+  --red:#FF7185;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:radial-gradient(circle at top right,#49306D 0,#160D29 55%);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  line-height:1.55;
+}
+
+header{
+  padding:28px 7%;
+  border-bottom:1px solid #493568;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.brand{
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--cyan);
+}
+
+.tag{
+  font-size:12px;
+  color:var(--muted);
+  border:1px solid #654B88;
+  padding:6px 10px;
+  border-radius:20px;
+}
+
 main{max-width:1100px;margin:auto;padding:32px 22px 60px}
-.hero{padding:24px 0 30px}.eyebrow{color:var(--cyan);font-weight:bold;text-transform:uppercase;font-size:12px;letter-spacing:2px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:12px 0}h2{margin:0 0 10px}p{color:var(--muted)}
+.hero{padding:24px 0 30px}
+.eyebrow{color:var(--cyan);font-weight:bold;text-transform:uppercase;font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:12px 0}
+h2{margin:0 0 10px}
+p{color:var(--muted)}
+
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px}
 button,.tab{border:0;border-radius:12px;padding:12px 17px;font-weight:bold;cursor:pointer}
-.tab{background:#294A78;color:var(--muted)}.tab.active{background:var(--cyan);color:#071327}
-.card{background:rgba(18,35,66,.94);border:1px solid #2c456c;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 12px 32px #0002}
+
+.tab{background:#493568;color:var(--muted)}
+.tab.active{background:var(--purple);color:#FFFFFF}
+
+.card{
+  background:rgba(42,27,67,.96);
+  border:1px solid #594276;
+  border-radius:18px;
+  padding:22px;
+  margin:14px 0;
+  box-shadow:0 12px 32px #0004;
+}
+
 .row{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
-.pill{font-size:12px;background:#21395f;color:var(--cyan);padding:6px 10px;border-radius:20px}
-.progress{height:8px;background:#263b5e;border-radius:10px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.3s}
-.media{background:#071020;border:1px dashed #52698e;border-radius:14px;min-height:175px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;margin:16px 0;color:var(--muted)}
-.media video,.media audio{max-width:100%;width:100%;max-height:330px}.media img{max-width:100%;max-height:330px;border-radius:10px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.primary{background:var(--cyan);color:#061426}.secondary{background:#294A78;color:var(--white)}.yes{background:#1d624e;color:#d9fff0}.no{background:#663448;color:#ffe2e7}
+.pill{font-size:12px;background:#493568;color:var(--cyan);padding:6px 10px;border-radius:20px}
+
+.progress{height:8px;background:#493568;border-radius:10px;overflow:hidden;margin:14px 0}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:.3s}
+
+.media{
+  background:#1B112D;
+  border:1px dashed #8566B1;
+  border-radius:14px;
+  min-height:175px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:18px;
+  margin:16px 0;
+  color:var(--muted);
+}
+
+.media video,.media audio{max-width:100%;width:100%;max-height:330px}
+.media img{max-width:100%;max-height:330px;border-radius:10px}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.primary{background:var(--purple);color:#FFFFFF}
+.secondary{background:#493568;color:var(--white)}
+.yes{background:#1d624e;color:#d9fff0}
+.no{background:#663448;color:#ffe2e7}
+
 button:disabled{opacity:.4;cursor:not-allowed}
-.feedback{border-left:4px solid var(--cyan);padding:12px 16px;background:#0b1930;border-radius:8px;margin-top:15px}
-.hidden{display:none!important}.small{font-size:13px}.muted{color:var(--muted)}.score{font-size:25px;color:var(--cyan);font-weight:bold}
+
+.feedback{
+  border-left:4px solid var(--purple);
+  padding:12px 16px;
+  background:#211633;
+  border-radius:8px;
+  margin-top:15px;
+}
+
+.hidden{display:none!important}
+.small{font-size:13px}
+.muted{color:var(--muted)}
+.score{font-size:25px;color:var(--cyan);font-weight:bold}
+
 input[type=file]{max-width:100%;color:var(--muted);margin:10px 0}
-ul{color:var(--muted);padding-left:20px}li{margin:8px 0}
-footer{text-align:center;color:#8fa2c2;padding:24px;font-size:12px}
-@media(max-width:650px){header{padding:20px}main{padding:20px 14px}.card{padding:17px}}
+
+ul{color:var(--muted);padding-left:20px}
+li{margin:8px 0}
+footer{text-align:center;color:#B5A4D0;padding:24px;font-size:12px}
+
+@media(max-width:650px){
+  header{padding:20px}
+  main{padding:20px 14px}
+  .card{padding:17px}
+}
+
+/* BOUTONS DU LABORATOIRE MULTIMÉDIA */
+#laboratoire input[type="file"]{
+  display:block;
+  width:100%;
+  max-width:400px;
+  padding:12px;
+  border:2px dashed #B48CFF;
+  border-radius:14px;
+  background:rgba(180,140,255,.10);
+  color:white;
+  cursor:pointer;
+  transition:.3s ease;
+}
+
+#laboratoire input[type="file"]:hover{
+  border-color:#D8C5FF;
+  background:rgba(180,140,255,.18);
+  transform:translateY(-2px);
+}
+
+#laboratoire input[type="file"]::file-selector-button{
+  background:linear-gradient(135deg,#7950D9,#B48CFF);
+  color:white;
+  border:none;
+  border-radius:9px;
+  padding:10px 18px;
+  margin-right:12px;
+  font-weight:bold;
+  cursor:pointer;
+}
 </style>
 </head>
 <body>
